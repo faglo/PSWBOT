@@ -2,10 +2,12 @@ package main
 
 import (
 	"fmt"
-	tb "github.com/demget/telebot"
 	"log"
+	"os"
 	"strconv"
 	"strings"
+
+	tb "github.com/demget/telebot"
 )
 
 var b *tb.Bot
@@ -14,13 +16,18 @@ var btnCount = 9
 var cache = NewUserCache()
 
 func main() {
+	token := strings.TrimSpace(os.Getenv("TELEGRAM_BOT_TOKEN"))
+	if token == "" {
+		log.Fatal("TELEGRAM_BOT_TOKEN is required")
+	}
+
 	// Bot init
 	tmplEngine := &tb.TemplateText{Dir: "data"}
 	pref, err := tb.NewSettings("bot.json", tmplEngine)
 	if err != nil {
 		log.Fatal("Unable to start bot FE-1")
 	}
-	pref.Token = "1039019679:AAH2oVWii5zNMhrlVJCM_D0ySUYgM4_zTRw"
+	pref.Token = token
 	b, err = tb.NewBot(pref)
 	if err != nil {
 		log.Fatal("Unable to start bot FE-2")
